@@ -1,0 +1,220 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ─── Base ──────────────────────────────────────────────── */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  background-color: #0d1628;
+  color: #e2e8f0;
+  min-height: 100vh;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ─── Scrollbar ─────────────────────────────────────────── */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: #0d1628; }
+::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.15); border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: rgba(148, 163, 184, 0.28); }
+
+/* ─── Glassmorphism Card ────────────────────────────────── */
+@layer components {
+  .glass-card {
+    @apply border border-setu-border rounded-2xl;
+    background: linear-gradient(150deg, rgba(23,33,64,0.9) 0%, rgba(13,22,40,0.95) 100%);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+  }
+
+  .glass-card-hover {
+    @apply glass-card transition-all duration-200;
+  }
+
+  .glass-card-hover:hover {
+    border-color: rgba(148, 163, 184, 0.14);
+    box-shadow: 0 4px 20px rgba(59, 130, 246, 0.05);
+    transform: translateY(-1px);
+  }
+
+  /* Premium brand title — Outfit font */
+  .brand-title {
+    font-family: 'Outfit', 'Inter', sans-serif;
+    background: linear-gradient(135deg, #e8edf4 0%, #93c5fd 55%, #7dd3fc 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .display-title {
+    font-family: 'Outfit', 'Inter', sans-serif;
+    @apply font-bold tracking-tight;
+  }
+
+  .gradient-text {
+    @apply bg-clip-text text-transparent;
+    background-image: linear-gradient(135deg, #60a5fa 0%, #2dd4bf 100%);
+  }
+
+  /* Primary CTA button */
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl font-semibold text-white text-[15px] transition-all duration-300;
+    background: linear-gradient(135deg, #1d4ed8 0%, #2563eb 50%, #1e40af 100%);
+    box-shadow: 0 4px 20px rgba(37, 99, 235, 0.3), inset 0 1px 0 rgba(255,255,255,0.08);
+    letter-spacing: 0.01em;
+  }
+
+  .btn-primary:hover {
+    box-shadow: 0 6px 28px rgba(37, 99, 235, 0.45), inset 0 1px 0 rgba(255,255,255,0.1);
+    transform: translateY(-1px);
+    background: linear-gradient(135deg, #2563eb 0%, #3b82f6 50%, #2563eb 100%);
+  }
+
+  .btn-primary:active {
+    transform: translateY(0);
+    box-shadow: 0 2px 10px rgba(37, 99, 235, 0.2);
+  }
+
+  .btn-primary:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+  }
+
+  /* Secondary ghost button */
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl font-medium text-slate-400 text-sm transition-all duration-200 border border-setu-border;
+  }
+
+  .btn-ghost:hover {
+    @apply text-slate-200 border-blue-500/25 bg-blue-500/[0.04];
+  }
+
+  /* Severity badges */
+  .badge-low {
+    @apply px-2.5 py-0.5 rounded-full text-[11px] font-semibold uppercase tracking-wider;
+    background: rgba(74, 222, 128, 0.08);
+    color: #86efac;
+    border: 1px solid rgba(74, 222, 128, 0.2);
+  }
+
+  .badge-medium {
+    @apply px-2.5 py-0.5 rounded-full text-[11px] font-semibold uppercase tracking-wider;
+    background: rgba(245, 158, 11, 0.08);
+    color: #fcd34d;
+    border: 1px solid rgba(245, 158, 11, 0.22);
+  }
+
+  .badge-high {
+    @apply px-2.5 py-0.5 rounded-full text-[11px] font-semibold uppercase tracking-wider;
+    background: rgba(248, 113, 113, 0.08);
+    color: #fca5a5;
+    border: 1px solid rgba(248, 113, 113, 0.22);
+  }
+
+  .section-label {
+    @apply text-[10px] font-semibold uppercase tracking-[0.12em] text-slate-500;
+  }
+
+  .section-divider {
+    @apply h-px w-full;
+    background: linear-gradient(90deg, transparent, rgba(148,163,184,0.08), transparent);
+  }
+}
+
+/* ─── Textarea styling ──────────────────────────────────── */
+textarea {
+  resize: vertical;
+}
+
+textarea:focus {
+  outline: none;
+  border-color: rgba(59, 130, 246, 0.3) !important;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.05);
+}
+
+/* ─── Native Select dark ────────────────────────────────── */
+select {
+  background-color: #172140;
+  color-scheme: dark;
+}
+
+select option {
+  background-color: #172140;
+  color: #cbd5e1;
+}
+
+/* ─── Shimmer loading effect ────────────────────────────── */
+.shimmer {
+  position: relative;
+  overflow: hidden;
+}
+
+.shimmer::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent 0%, rgba(59,130,246,0.04) 50%, transparent 100%);
+  animation: shimmer 2.5s ease-in-out infinite;
+}
+
+@keyframes shimmer {
+  0%  { transform: translateX(-100%); }
+  100%{ transform: translateX(100%); }
+}
+
+/* ─── Pulse ring ────────────────────────────────────────── */
+@keyframes pulse-ring {
+  0%   { transform: scale(0.95); opacity: 0.8; }
+  100% { transform: scale(1.35); opacity: 0; }
+}
+
+.pulse-ring {
+  animation: pulse-ring 2s cubic-bezier(0.215, 0.61, 0.355, 1) infinite;
+}
+
+/* ─── Subtle dot grid pattern ───────────────────────────── */
+.grid-bg {
+  background-image:
+    radial-gradient(rgba(59,130,246,0.06) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+/* ─── Hero gradient overlay ─────────────────────────────── */
+.hero-glow {
+  background:
+    radial-gradient(ellipse 60% 50% at 50% -10%, rgba(37,99,235,0.14) 0%, transparent 70%),
+    radial-gradient(ellipse 40% 40% at 80% 80%, rgba(45,212,191,0.06) 0%, transparent 60%);
+}
+
+/* ─── Nav blur ──────────────────────────────────────────── */
+.nav-blur {
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  background: rgba(13, 22, 40, 0.85);
+  border-bottom: 1px solid rgba(148, 163, 184, 0.07);
+}
+
+/* ─── Risk score number font ────────────────────────────── */
+.risk-number {
+  font-family: 'Outfit', 'Inter', sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ─── Selection ─────────────────────────────────────────── */
+::selection {
+  background: rgba(59, 130, 246, 0.2);
+  color: #fff;
+}

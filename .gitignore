@@ -1,0 +1,84 @@
+frontend\node_modules
+.venv
+# =========================
+# OS / Editor junk
+# =========================
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# =========================
+# Python (Backend)
+# =========================
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.db
+*.sqlite3
+
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+
+# Python build artifacts
+build/
+dist/
+*.egg-info/
+.eggs/
+
+# Logs
+*.log
+
+# =========================
+# Environment Variables (CRITICAL)
+# =========================
+.env
+.env.*
+!.env.example
+
+# =========================
+# Node / Frontend
+# =========================
+frontend/node_modules/
+node_modules/
+
+# Build outputs
+frontend/dist/
+dist/
+build/
+
+# Vite specific
+.vite/
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# =========================
+# Testing / Coverage
+# =========================
+coverage/
+*.coverage
+htmlcov/
+
+# =========================
+# Misc
+# =========================
+*.tmp
+*.bak
+*.cache
+.cache/
+
+# =========================
+# Optional: Mac/Linux trash
+# =========================
+.Trashes
+*.Trash-*
