@@ -1,4 +1,4 @@
-# 🟦 LegalSetu  
+# LegalSetu  
 ### Contract Risk Intelligence for Everyday Users  
 
 > *Most people sign contracts they don’t understand. LegalSetu shows you the risks before you sign.*
